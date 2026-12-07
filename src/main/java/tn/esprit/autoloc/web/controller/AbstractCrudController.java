@@ -13,32 +13,39 @@ import tn.esprit.autoloc.service.CrudService;
 
 import java.util.List;
 
-public abstract class AbstractCrudController<T> {
+/**
+ * Contrôleur CRUD générique : il reçoit des DTO d'entrée et renvoie des DTO de sortie.
+ * Aucune entité JPA n'est exposée par l'API.
+ *
+ * @param <D> DTO de sortie
+ * @param <C> DTO d'entrée (POST / PUT)
+ */
+public abstract class AbstractCrudController<D, C> {
 
-    private final CrudService<T> service;
+    private final CrudService<D, C> service;
 
-    protected AbstractCrudController(CrudService<T> service) {
+    protected AbstractCrudController(CrudService<D, C> service) {
         this.service = service;
     }
 
     @GetMapping
-    public List<T> findAll() {
+    public List<D> findAll() {
         return service.findAll();
     }
 
     @GetMapping("/{id}")
-    public T findById(@PathVariable Long id) {
+    public D findById(@PathVariable Long id) {
         return service.findById(id);
     }
 
     @PostMapping
-    public ResponseEntity<T> create(@Valid @RequestBody T entity) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(entity));
+    public ResponseEntity<D> create(@Valid @RequestBody C request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
 
     @PutMapping("/{id}")
-    public T update(@PathVariable Long id, @Valid @RequestBody T entity) {
-        return service.update(id, entity);
+    public D update(@PathVariable Long id, @Valid @RequestBody C request) {
+        return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
