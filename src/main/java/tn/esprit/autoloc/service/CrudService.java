@@ -2,15 +2,21 @@ package tn.esprit.autoloc.service;
 
 import java.util.List;
 
-public interface CrudService<T> {
+/**
+ * Contrat CRUD exposé aux contrôleurs : ne manipule que des DTO, jamais les entités.
+ *
+ * @param <D> DTO de sortie
+ * @param <C> DTO d'entrée (POST / PUT)
+ */
+public interface CrudService<D, C> {
 
-    List<T> findAll();
+    List<D> findAll();
 
-    T findById(Long id);
+    D findById(Long id);
 
-    T save(T entity);
+    D create(C request);
 
-    T update(Long id, T entity);
+    D update(Long id, C request);
 
     void deleteById(Long id);
 }
